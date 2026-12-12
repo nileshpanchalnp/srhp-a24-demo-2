@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens ────────────────────────────────────────────────
+   A24-style: plain white paper + pure black type (light, default),
+   or the same layout inverted (dark). RGB triplets so Tailwind can
+   add opacity (text-fg/60, border-line/50 ...).                    */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --c-bg: 255 255 255;
+  --c-bg2: 242 242 242;
+  --c-surface: 236 236 236;
+  --c-line: 0 0 0;
+  --c-fg: 0 0 0;
+  --c-muted: 112 112 112;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: 0 0 0;
+  --c-bg2: 14 14 14;
+  --c-surface: 26 26 26;
+  --c-line: 255 255 255;
+  --c-fg: 255 255 255;
+  --c-muted: 150 150 150;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bg text-fg font-sans;
+    transition: background-color .35s ease, color .35s ease;
+  }
+  ::selection { background: rgb(var(--c-fg)); color: rgb(var(--c-bg)); }
+  :focus-visible { outline: 2px solid rgb(var(--c-fg)); outline-offset: 3px; }
+  img { max-width: 100%; }
+}
+
+@layer components {
+  /* page gutter used everywhere (A24 keeps a tight, even edge) */
+  .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8; }
+
+  /* giant display type */
+  .t-giant { @apply font-display font-medium tracking-[-0.055em] leading-[0.86]; }
+  .t-h1 { @apply font-display font-medium tracking-[-0.045em] leading-[0.92] text-[clamp(3.25rem,11vw,11rem)]; }
+  .t-h2 { @apply font-display font-normal tracking-[-0.03em] leading-[1] text-[clamp(1.9rem,3.4vw,3.25rem)]; }
+  .t-h3 { @apply font-display font-normal tracking-[-0.02em] leading-[1.15] text-[clamp(1.15rem,1.5vw,1.45rem)]; }
+
+  /* tiny technical labels (footer / credits), as on a24films.com */
+  .t-label { @apply font-mono text-[10.5px] leading-[1.4] uppercase tracking-[0.06em]; }
+
+  /* outlined A24 button */
+  .btn {
+    @apply inline-flex items-center gap-2 border border-current px-3.5 py-2 text-[12px] font-medium uppercase tracking-[0.02em]
+           transition-colors duration-200;
+  }
+  .btn:hover { background: currentColor; }
+  .btn:hover > * { color: rgb(var(--c-bg)); }
+  .btn-on-photo { @apply inline-flex items-center gap-2 border border-white/80 bg-black/10 px-3.5 py-2 text-[12px] font-medium uppercase tracking-[0.02em] text-white backdrop-blur-sm transition-colors duration-200 hover:bg-white hover:text-black; }
+  .btn-solid { @apply inline-flex items-center gap-2 bg-fg px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.02em] text-bg transition-opacity duration-200 hover:opacity-80 disabled:opacity-40; }
+
+  /* animated underline for text links */
+  .u-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s cubic-bezier(.2,.7,.2,1); }
+  .u-link:hover { background-size: 100% 1px; }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
